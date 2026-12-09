@@ -306,11 +306,9 @@ if(!calm){
  document.querySelectorAll('.btn').forEach(bt=>bt.addEventListener('pointerdown',e=>{const r=bt.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,rp=document.createElement('i');rp.className='rip';rp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;bt.append(rp);
   rp.animate([{transform:'scale(0)',opacity:.35},{transform:'scale(1)',opacity:0}],{duration:650,easing:'ease-out'}).onfinish=()=>rp.remove()}));
  if(matchMedia('(pointer:fine)').matches){
-  let tx=0,ty=0,cx=0,cy=0,raf=0,last=0,ease=.08,lx=0,ly=0,tid=0,back=0;
-  const linger=()=>{let k=0;const go=()=>{if(k>=8)return;spark(hero,lx+(Math.random()-.5)*(20+k*6),ly+(Math.random()-.5)*(20+k*6),(Math.random()-.5)*40,20+Math.random()*30,800+k*90);k++;tid=setTimeout(go,70+k*k*14)};go()};
+  let tx=0,ty=0,cx=0,cy=0,raf=0,ease=.08,back=0;
   const loop=()=>{cx+=(tx-cx)*ease;cy+=(ty-cy)*ease;heroSky.style.translate=`${(-cx*26).toFixed(1)}px ${(-cy*26).toFixed(1)}px`;cup.style.translate=`${(cx*12).toFixed(1)}px ${(cy*12).toFixed(1)}px`;raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.0005?requestAnimationFrame(loop):0};
-  hero.addEventListener('pointermove',e=>{cancelAnimationFrame(back);back=0;const b=hero.getBoundingClientRect();tx=(e.clientX-b.left)/b.width-.5;ty=(e.clientY-b.top)/b.height-.5;ease=.08;lx=e.clientX-b.left;ly=e.clientY-b.top;clearTimeout(tid);tid=setTimeout(linger,110);if(!raf)raf=requestAnimationFrame(loop);
-   const t=performance.now();if(t-last<45)return;last=t;spark(hero,e.clientX-b.left,e.clientY-b.top,(Math.random()-.5)*40,20+Math.random()*30,800)});
+  hero.addEventListener('pointermove',e=>{cancelAnimationFrame(back);back=0;const b=hero.getBoundingClientRect();tx=(e.clientX-b.left)/b.width-.5;ty=(e.clientY-b.top)/b.height-.5;ease=.08;if(!raf)raf=requestAnimationFrame(loop)});
   const release=()=>{cancelAnimationFrame(back);const fx=tx,fy=ty,t0=performance.now(),D=7000;
    const st=now=>{const k=Math.min(1,(now-t0)/D),e=(1-Math.cos(Math.PI*k))/2;tx=fx*(1-e);ty=fy*(1-e);if(!raf)raf=requestAnimationFrame(loop);back=k<1?requestAnimationFrame(st):0};back=requestAnimationFrame(st)};
   hero.addEventListener('pointerleave',release);document.documentElement.addEventListener('mouseleave',release);
