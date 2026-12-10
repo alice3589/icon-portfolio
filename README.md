@@ -6,7 +6,9 @@
 
 ## 中身
 
-- `index.html` … ページ本体（HTML・CSS・JavaScript を1ファイルにまとめています）
+- `index.html` … ページの骨組み（HTML）
+- `style.css` … 見た目とアニメーションの CSS
+- `script.js` … 作品カードの生成、キラキラ、RTA のカウントアップなどの JavaScript
 - `icon.jpg` … トップのアイコン（720px に縮小したもの）
 - `favicon.png` … タブのアイコン
 
@@ -33,4 +35,4 @@ OS の「視差効果を減らす／動きを減らす」設定がオンのと�
 
 ## 作品を差し替えるとき
 
-`index.html` の中の `const works=[ ... ]` を書き換えます。`u` に URL を入れると「GitHub で見る」リンクがつき、入れないと「非公開」と表示されます。`m` はカード上部の絵の種類です（cup / timer / bars / blocks / moon / frames / circle / wave）。
+`script.js` の中の `const works=[ ... ]` を書き換えます。`u` に URL を入れると「GitHub で見る」リンクがつき、入れないと「非公開」と表示されます。`m` はカード上部の絵の種類です（cup / timer / bars / blocks / moon / frames / circle / wave）。
