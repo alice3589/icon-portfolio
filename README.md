@@ -18,7 +18,7 @@
 
 - トップ: アイコン、名前、自己紹介、使っている言語
 - 作品: カード8枚。公開リポジトリのものだけ GitHub へのリンクつき
-- RTA: NieR:Automata Red Dots% の記録
+- RTA: NieR:Automata エンドK(Fishing / Mackerel)の記録 7:13.90・1位
 - つかう道具: 言語ごとに作ったもの
 - リンク: GitHub / speedrun.com
 

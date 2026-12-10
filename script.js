@@ -47,9 +47,9 @@ document.addEventListener('click',ev=>{const a=ev.target.closest('a[href^="#"]')
  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
  if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');el.focus({preventScroll:true});});
 document.querySelectorAll('.chips li').forEach((li,i)=>li.style.animationDelay=(.6+i*.07).toFixed(2)+'s');
-const tm=document.getElementById('tm'),tms=document.getElementById('tms'),END=1174960;
+const tm=document.getElementById('tm'),tms=document.getElementById('tms'),END=433900;
 const dg=t=>[...t].map(c=>/\d/.test(c)?`<span class="dg">${c}</span>`:c).join('');
-const show=ms=>{const m=Math.floor(ms/60000),sec=Math.floor(ms/1000)%60;tm.innerHTML=dg(String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'));tms.innerHTML='.'+dg(String(ms%1000).padStart(3,'0'))};
+const show=ms=>{const m=Math.floor(ms/60000),sec=Math.floor(ms/1000)%60;tm.innerHTML=dg(String(m)+':'+String(sec).padStart(2,'0'));tms.innerHTML='.'+dg(String(Math.floor(ms%1000/10)).padStart(2,'0'))};
 show(END);
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!calm&&matchMedia('(hover:hover)').matches&&document.getAnimations){
