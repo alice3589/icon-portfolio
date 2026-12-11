@@ -101,24 +101,4 @@ if(!calm&&'IntersectionObserver' in window){
   const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-(1-p)**4;show(p<1?Math.floor(END*e):END);if(p<1)requestAnimationFrame(step);else done()};requestAnimationFrame(step)},{threshold:.5});
  timeIo.observe(tm);
 }
-
-/* a quiet moment: hovering the quote dims everything but the quote and the icon */
-const veil=document.createElement('div');veil.className='veil';veil.setAttribute('aria-hidden','true');document.body.append(veil);
-const qtx=document.querySelector('.qt');qtx.tabIndex=0;
-const canHover=matchMedia('(hover:hover)').matches;
-let hushed=false,hushT=0,rate=1,rateRaf=0;
-const slowCup=to=>{cancelAnimationFrame(rateRaf);const from=rate,t0=performance.now(),D=1400;
- const st=now=>{const k=Math.min(1,(now-t0)/D),e=k*k*(3-2*k);rate=from+(to-from)*e;cup.getAnimations({subtree:true}).forEach(a=>{if(a.playState!=='finished')a.playbackRate=rate});if(k<1)rateRaf=requestAnimationFrame(st)};
- rateRaf=requestAnimationFrame(st)};
-const hush=on=>{if(on===hushed)return;hushed=on;document.body.classList.toggle('hush',on);if(!calm)slowCup(on?.35:1)};
-if(canHover){
- qtx.addEventListener('pointerenter',()=>{clearTimeout(hushT);hushT=setTimeout(()=>hush(true),250)});
- qtx.addEventListener('pointerleave',()=>{clearTimeout(hushT);hush(false)});
-}else{
- qtx.addEventListener('click',e=>{e.stopPropagation();hush(!hushed)});
- document.addEventListener('click',()=>hush(false));
-}
-qtx.addEventListener('focus',()=>{if(qtx.matches(':focus-visible'))hush(true)});
-qtx.addEventListener('blur',()=>hush(false));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hush(false)});
 }
