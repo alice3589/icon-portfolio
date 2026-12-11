@@ -93,7 +93,7 @@ if(!calm){
  const qt=document.querySelector('.qt');
  let qn=0;qt.querySelectorAll('span').forEach(sp=>{sp.innerHTML=[...sp.textContent].map(c=>`<i class="qc" style="--i:${qn++}">${c}</i>`).join('')});
  qt.setAttribute('aria-label',qt.textContent);qt.classList.add('wait');
- requestAnimationFrame(()=>requestAnimationFrame(()=>qt.classList.remove('wait')));
+ if('IntersectionObserver' in window){const qtIo=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;qtIo.disconnect();qt.classList.remove('wait')},{threshold:.6});qtIo.observe(qt)}else qt.classList.remove('wait');
 }
 
 if(!calm&&'IntersectionObserver' in window){
