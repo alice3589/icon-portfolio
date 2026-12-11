@@ -67,7 +67,7 @@ nm.innerHTML=[...nm.textContent].map((c,i)=>`<span class="ch" aria-hidden="true"
 const notes=document.createElement('span');notes.className='notes';notes.setAttribute('aria-hidden','true');
 notes.innerHTML=[0,1,2,3].map(i=>`<svg class="nt" style="--d:${(i*1.2).toFixed(1)}s;--x:${[70,30,100,50][i]}px;--r:${[14,-10,22,4][i]}deg" viewBox="0 0 ${i%2?34:24} 32">${i%2?'<ellipse cx="7" cy="26" rx="6.5" ry="5" transform="rotate(-20 7 26)"/><ellipse cx="26" cy="22" rx="6.5" ry="5" transform="rotate(-20 26 22)"/><rect x="11" y="6" width="2.6" height="20"/><rect x="30" y="2" width="2.6" height="20"/><path d="M11 6L32.6 2V6.8L11 10.8z"/>':'<ellipse cx="8" cy="26" rx="7" ry="5.2" transform="rotate(-20 8 26)"/><rect x="12.6" y="3" width="2.6" height="23"/><path d="M15.2 3c1.5 5 8 6.5 6.5 14-1-4.5-3.8-5.5-6.5-6.5z"/>'}</svg>`).join('');
 cup.append(notes);
-const spark=(host,x,y,dx,dy,dur)=>{const sp=document.createElement('i');sp.className=Math.random()<.4?'spark dot':'spark';sp.style.left=x+'px';sp.style.top=y+'px';host.append(sp);
+const spark=(host,x,y,dx,dy,dur,cls)=>{const sp=document.createElement('i');sp.className=(Math.random()<.4?'spark dot':'spark')+(cls?' '+cls:'');sp.style.left=x+'px';sp.style.top=y+'px';host.append(sp);
  sp.animate([{transform:'translate(-50%,-50%) scale(1) rotate(0deg)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(0) rotate(90deg)`,opacity:0}],{duration:dur,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>sp.remove()};
 const done=()=>{if(calm)return;const t=tm.parentElement,rt=document.getElementById('rta'),a=t.getBoundingClientRect(),b=rt.getBoundingClientRect();
  t.animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:520,easing:'ease-out'});
@@ -90,10 +90,6 @@ if(!calm){
   [...document.querySelectorAll('main h2,main .lead,.grid .w,.rta .in>*,.tools li,footer .in>*')].filter(el=>el.getBoundingClientRect().top>innerHeight*.9).forEach(el=>{
    const k=[...el.parentElement.children].indexOf(el);el.style.transitionDelay=(el.matches('.w')?(k%4)*90:el.matches('.tools li')?k*70:el.matches('.lead')?80:k*120)+'ms';el.classList.add('rv');revIo.observe(el)});
  }
- const qt=document.querySelector('.qt');
- let qn=0;qt.querySelectorAll('span').forEach(sp=>{sp.innerHTML=[...sp.textContent].map(c=>`<i class="qc" style="--i:${qn++}">${c}</i>`).join('')});
- qt.setAttribute('aria-label',qt.textContent);qt.classList.add('wait');
- if('IntersectionObserver' in window){const qtIo=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;qtIo.disconnect();qt.classList.remove('wait')},{threshold:.6});qtIo.observe(qt)}else qt.classList.remove('wait');
 }
 
 if(!calm&&'IntersectionObserver' in window){
@@ -101,4 +97,37 @@ if(!calm&&'IntersectionObserver' in window){
   const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-(1-p)**4;show(p<1?Math.floor(END*e):END);if(p<1)requestAnimationFrame(step);else done()};requestAnimationFrame(step)},{threshold:.5});
  timeIo.observe(tm);
 }
+
+/* the quote: a thread binds it, a click unties it */
+const quote=document.querySelector('.quote'),qt=quote.querySelector('.qt'),qbox=quote.querySelector('.qbox'),thr=quote.querySelector('.thread'),untie=document.getElementById('untie');
+let qn=0;qt.querySelectorAll('span').forEach(sp=>{sp.innerHTML=[...sp.textContent].map(c=>`<i class="qc" style="--i:${qn++}">${c}</i>`).join('')});
+qt.setAttribute('aria-label',qt.textContent);
+let qstate='init',kx=0,ky=0;
+const offs=(mode,anim)=>thr.querySelectorAll('path').forEach(p=>{const L=+p.dataset.l;p.style.transition=anim?'':'none';p.style.strokeDashoffset=mode==='show'?0:mode==='end'?L:-L});
+const geo=()=>{
+ const lines=[];
+ qt.querySelectorAll('.qc').forEach(c=>{const x=c.offsetLeft,y=c.offsetTop,w=c.offsetWidth,h=c.offsetHeight;let L=lines.find(l=>Math.abs(l.t-y)<h*.5);if(!L)lines.push(L={t:y,h,l:x,r:x+w});L.l=Math.min(L.l,x);L.r=Math.max(L.r,x+w)});
+ const pts=[];
+ lines.forEach(L=>{const mid=L.t+L.h*.52,R=L.h*.46,x0=L.l-10,W=Math.min(L.r-L.l+20,qbox.clientWidth-x0-14),turns=Math.max(3,Math.round(W/(L.h*1.2))),N=turns*28;
+  for(let k=0;k<=N;k++){const t=k/N,a=Math.PI*2*turns*t+Math.PI/2;pts.push({x:x0+t*W+Math.sin(a)*L.h*.14,y:mid+Math.cos(a)*R,f:Math.sin(a)>0,j:k===0&&pts.length>0})}});
+ let fr='',bk='',lf=-2,lb=-2;
+ for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],front=b.j?false:a.f;const P=q=>`${q.x.toFixed(1)} ${q.y.toFixed(1)}`;
+  if(front){fr+=(lf===i?'':`M${P(a)}`)+`L${P(b)}`;lf=i+1}else{bk+=(lb===i?'':`M${P(a)}`)+`L${P(b)}`;lb=i+1}}
+ const e=pts[pts.length-1];kx=e.x;ky=e.y;
+ thr.innerHTML=`<path class="back" d="${bk}"/><path class="front" d="${fr}"/><g class="knot"><circle cx="${(kx+3).toFixed(1)}" cy="${ky.toFixed(1)}" r="4.5"/><path d="M${(kx+4).toFixed(1)} ${(ky+4).toFixed(1)}q4 12 -3 22M${(kx+9).toFixed(1)} ${(ky+3).toFixed(1)}q10 9 7 21"/></g>`;
+ thr.querySelectorAll('path').forEach(p=>{const L=p.getTotalLength()+1;p.dataset.l=L;p.style.strokeDasharray=`${L} ${L}`});
+ offs(qstate==='tied'?'show':qstate==='free'?'start':'end',false);
+};
+const tieQ=anim=>{qstate='tied';quote.classList.add('bound');quote.classList.remove('free');offs('end',false);thr.getBoundingClientRect();requestAnimationFrame(()=>offs('show',anim));untie.textContent='糸をほどく';untie.setAttribute('aria-pressed','false')};
+const freeQ=()=>{qstate='free';quote.classList.remove('bound');quote.classList.add('free');offs('start',!calm);untie.textContent='もう一度むすぶ';untie.setAttribute('aria-pressed','true');
+ if(calm)return;const qb=quote.getBoundingClientRect(),bb=qbox.getBoundingClientRect(),ox=bb.left-qb.left+kx,oy=bb.top-qb.top+ky;
+ setTimeout(()=>{for(let i=0;i<12;i++){const ang=-Math.PI*(.1+.8*Math.random()),d=50+Math.random()*90;spark(quote,ox,oy,Math.cos(ang)*d,Math.sin(ang)*d,1000+Math.random()*500,'ink')}},1300)};
+qbox.addEventListener('click',()=>qstate==='tied'?freeQ():tieQ(!calm));
+const qRo=new ResizeObserver(geo);qRo.observe(qt);
+if(document.fonts)document.fonts.ready.then(geo);
+if(!calm&&'IntersectionObserver' in window){
+ qt.classList.add('wait');
+ const qtIo=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;qtIo.disconnect();qt.classList.remove('wait');setTimeout(()=>{if(qstate==='init')tieQ(true)},900+qn*55)},{threshold:.6});
+ qtIo.observe(qt);
+}else tieQ(false);
 }
