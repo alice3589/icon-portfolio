@@ -34,8 +34,8 @@ h2::after{content:"";flex:1;max-width:220px;height:1px;background:currentColor;o
 .wash .b{fill:var(--washL);opacity:.9}
 .wash .c{fill:var(--washD);opacity:.28}
 .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero .sky path{stroke:var(--spk)}
-.hero .sky circle{fill:var(--spk)}
+.hero .sky path,.paper .sky path{stroke:var(--spk)}
+.hero .sky circle,.paper .sky circle{fill:var(--spk)}
 .sky g{animation:drift 9s ease-in-out infinite alternate}
 .sky g:nth-child(2n){animation-duration:12s;animation-direction:alternate-reverse}
 .sky g>*{transform-box:fill-box;transform-origin:center;animation:tw 3.2s ease-in-out infinite}
@@ -86,6 +86,16 @@ nav a:not(.me):hover,nav a:focus-visible{border-bottom-color:currentColor;outlin
 .btn:focus-visible{outline:2px solid var(--washD);outline-offset:3px}
 .rta .btn,footer .btn{background:#fff;color:#232937;border-color:#fff}
 .rta .btn.ghost,footer .btn.ghost{background:transparent;color:#fff}
+
+/* works / tools: the same paper and wash as the top */
+.paper{position:relative;overflow:hidden}
+.paper>.in{position:relative}
+/* each wash sits wholly inside its band, so no edge gets cut flat; only the page sides clip it */
+.spot{position:absolute;pointer-events:none;overflow:visible;width:clamp(300px,46vw,740px);height:auto}
+.spot.lt{left:-12vw;top:24px}.spot.rb{right:-12vw;bottom:24px}
+#tools .spot{width:clamp(260px,38vw,600px)}
+.spot.rt{right:-10vw;top:12px}.spot.lb{left:-10vw;bottom:12px}
+.spot .a{fill:var(--wash);opacity:.62}.spot .b{fill:var(--washL);opacity:.9}.spot .c{fill:var(--washD);opacity:.28}
 
 /* works */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
