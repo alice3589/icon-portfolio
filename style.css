@@ -8,7 +8,7 @@
  --bg:light-dark(#fbfcfd,#121722);--ink:light-dark(#232937,#e7ebf2);--sub:light-dark(#5f6776,#a1abbb);
  --wash:light-dark(#8fa0ba,#4a5a78);--washL:light-dark(#c9d4e3,#2a3448);--washD:light-dark(#56688a,#26314a);
  --card:light-dark(#ffffff,#171d2a);--line:light-dark(#dde3ec,#2c3446);--spk:light-dark(#9aabc4,#c9d3e3);
- --slate:var(--wash)}
+ --slate:var(--wash);--mark:light-dark(#3a3b40,#a9b8d0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -17,6 +17,11 @@ html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .33 0 0 0 0 .4 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
+/* 日本語の改行: 「ー」や小書き文字を行頭に置かない。見出しは文節で折り返す */
+body{line-break:strict}
+h2,h3{text-wrap:balance;word-break:auto-phrase}
+.nb{white-space:nowrap}
+p,.tools span{text-wrap:pretty}
 img{max-width:100%;display:block}
 .band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
@@ -74,7 +79,7 @@ nav a:not(.me):hover,nav a:focus-visible{border-bottom-color:currentColor;outlin
 @keyframes hop{40%{transform:translateY(-14px)}}
 .tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
 .fr{animation:fr 1.8s steps(1) infinite}
-@keyframes fr{0%{fill:#fff}16.7%,100%{fill:#3a3b40}}
+@keyframes fr{0%{fill:#fff}16.7%,100%{fill:var(--mark)}}
 .name{font-size:clamp(52px,9vw,104px);line-height:1;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
 .intro{font-size:clamp(17px,1.8vw,20px);margin:0 0 22px;max-width:28em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
@@ -128,7 +133,6 @@ nav a:not(.me):hover,nav a:focus-visible{border-bottom-color:currentColor;outlin
 footer{background:var(--washD);color:#fff}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
 footer .links{display:flex;flex-wrap:wrap;gap:12px}
-footer small{opacity:.85}
 
 .rta{position:relative;overflow:hidden}
 .rta .in{position:relative}

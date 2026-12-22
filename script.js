@@ -9,7 +9,7 @@ const works=[
  {n:"言霊の魔法陣",d:"打った言葉から、毎回ちがう魔法陣をその場で描く。1枚の HTML で動く WebGL2 作品。",t:["WebGL2"],m:"circle"},
  {n:"osu!taiko 譜面自動生成",d:"曲を解析して BPM とオフセットを割り出し、太鼓の譜面を作って .osz に書き出す。",t:["Python","librosa"],m:"wave"}
 ];
-const W="#fff",D="#3a3b40";
+const W="#fff",D="var(--mark)";
 const plus=(x,y,s)=>`<path d="M${x-s} ${y}H${x+s}M${x} ${y-s}V${y+s}" stroke="${W}" stroke-width="${s*.55}" stroke-linecap="round"/>`;
 const marks={
  cup:`<rect x="146" y="10" width="26" height="52" rx="8" fill="${D}"/><circle cx="160" cy="92" r="40" fill="${D}"/><circle class="pulse" cx="160" cy="92" r="26" fill="#5a5b60" stroke="${W}" stroke-width="5"/>`,
